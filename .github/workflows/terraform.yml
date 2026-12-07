@@ -21,25 +21,25 @@ jobs:
           terraform_version: 1.5.7
 
       - name: Terraform fmt check
-        working-directory: terraform/cloudflare
+        working-directory: cloudflare
         run: terraform fmt -check -recursive
 
       - name: Terraform init
-        working-directory: terraform/cloudflare
+        working-directory: cloudflare
         env:
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TF_VAR_zone_id: ${{ secrets.CLOUDFLARE_ZONE_ID }}
         run: terraform init -input=false
 
       - name: Terraform validate
-        working-directory: terraform/cloudflare
+        working-directory: cloudflare
         env:
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TF_VAR_zone_id: ${{ secrets.CLOUDFLARE_ZONE_ID }}
         run: terraform validate
 
       - name: Terraform plan
-        working-directory: terraform/cloudflare
+        working-directory: cloudflare
         env:
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TF_VAR_zone_id: ${{ secrets.CLOUDFLARE_ZONE_ID }}
